@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,25 +16,33 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-               bat 'C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
+                bat 'C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python312\\python.exe --version'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+                bat 'where docker'
+                bat 'docker version'
+                bat 'dir'
+                bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-                  }
+                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+            }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+            echo "Pipeline succeeded!"
+        }
+
+        failure {
+            echo "Pipeline failed! Check Console Output."
         }
     }
+}
