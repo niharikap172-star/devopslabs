@@ -25,16 +25,15 @@ pipeline {
             }
         }
 
-        stage('4. Push Image to Registry') {
+              stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-            }
+                  }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded!"
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
     }
-}
