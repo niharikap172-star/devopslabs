@@ -4,6 +4,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
     }
 
     stages {
@@ -15,15 +16,13 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
+                bat 'C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python312\\python.exe --version'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat 'where docker'
-                bat 'docker version'
-                bat 'dir'
+                bat 'docker --version'
                 bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
@@ -41,7 +40,7 @@ pipeline {
         }
 
         failure {
-            echo "Pipeline failed! Check Console Output."
+            echo "Pipeline failed!"
         }
     }
 }
