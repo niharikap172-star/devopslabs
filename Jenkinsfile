@@ -21,21 +21,27 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+                bat 'where docker'
+                bat 'docker version'
+                bat 'dir'
+                bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
-    stage('3. Build & Tag Docker Image') {
-    steps {
-        bat 'where docker'
-        bat 'docker version'
-        bat 'dir'
-        bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+        stage('4. Push Image to Registry') {
+            steps {
+                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+            }
+        }
     }
-}
 
-stage('4. Push Image to Registry') {
-    steps {
-        bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+    post {
+        success {
+            echo "Pipeline succeeded!"
+        }
+
+        failure {
+            echo "Pipeline failed! Check Console Output."
+        }
     }
 }
