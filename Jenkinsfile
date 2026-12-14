@@ -4,6 +4,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        DOCKER = "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe"
     }
 
     stages {
@@ -21,16 +22,14 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat 'where docker'
-                bat 'docker version'
-                bat 'dir'
-                bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+                bat '"%DOCKER%" --version'
+                bat '"%DOCKER%" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+                bat '"%DOCKER%" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
             }
         }
     }
@@ -39,9 +38,8 @@ pipeline {
         success {
             echo "Pipeline succeeded!"
         }
-
         failure {
-            echo "Pipeline failed! Check Console Output."
+            echo "Pipeline failed!"
         }
     }
 }
